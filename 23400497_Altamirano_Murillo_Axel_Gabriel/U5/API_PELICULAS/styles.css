@@ -1,0 +1,434 @@
+/* =========================================================
+   Catálogo de Películas — Hoja de estilos principal
+   ========================================================= */
+
+:root {
+  /* Paleta */
+  --bg: #0b0d17;
+  --bg-soft: #12152280;
+  --surface: #161a2b;
+  --surface-2: #1d2236;
+  --border: #2a3049;
+
+  --text: #eef1f8;
+  --text-muted: #9aa3bd;
+  --text-dim: #6f7893;
+
+  --accent: #e50914;
+  --accent-2: #ff4d5a;
+  --accent-soft: #ff4d5a1f;
+
+  --gold: #f5c451;
+  --success: #2ecc71;
+  --danger: #ff4d5a;
+
+  /* Medidas */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.85);
+  --shadow-glow: 0 0 0 1px var(--accent-soft), 0 16px 36px -16px rgba(229, 9, 20, 0.55);
+
+  --transition: 0.25s ease;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 20px 80px;
+  font-family: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 12% -10%, rgba(229, 9, 20, 0.22), transparent 60%),
+    radial-gradient(800px 500px at 88% 0%, rgba(75, 92, 255, 0.18), transparent 60%),
+    radial-gradient(700px 600px at 50% 120%, rgba(245, 196, 81, 0.08), transparent 65%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Contenedor ---------- */
+.container {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+/* ---------- Títulos ---------- */
+h1 {
+  margin: 0 0 32px;
+  text-align: center;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  background: linear-gradient(120deg, #ffffff 15%, var(--accent-2) 60%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 10px 40px rgba(229, 9, 20, 0.25);
+}
+
+h2 {
+  margin: 0 0 22px;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* ---------- Secciones ---------- */
+section {
+  margin-bottom: 46px;
+}
+
+.form-section {
+  background: linear-gradient(160deg, var(--surface), var(--surface-2));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 4vw, 38px);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.form-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--gold));
+}
+
+/* ---------- Formulario ---------- */
+.form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form input {
+  width: 100%;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background-color: #0e1120;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.form input::placeholder {
+  color: var(--text-dim);
+}
+
+.form input:hover {
+  border-color: #3a4263;
+}
+
+.form input:focus {
+  background-color: #0a0d1a;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* Oculta el input de ID sin romper el grid */
+#peliculaId {
+  display: none;
+}
+
+/* Quita las flechas de los inputs numéricos */
+.form input[type="number"]::-webkit-outer-spin-button,
+.form input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.form input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ---------- Botones ---------- */
+.form button,
+button {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 14px 22px;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  background-image: linear-gradient(120deg, var(--accent), var(--accent-2));
+  box-shadow: 0 10px 24px -12px rgba(229, 9, 20, 0.9);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.form button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 16px 30px -12px rgba(229, 9, 20, 0.95);
+}
+
+.form button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.form button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Botón Cancelar */
+#btnCancelar {
+  background-image: none;
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+#btnCancelar:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+  background-color: var(--surface-2);
+  filter: none;
+  box-shadow: none;
+}
+
+/* ---------- Contenedor de tarjetas ---------- */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+/* ---------- Tarjeta ---------- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(170deg, var(--surface), #10131f);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #3b4366;
+  box-shadow: var(--shadow-glow);
+}
+
+/* Imagen / póster */
+.card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+  background-color: var(--surface-2);
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.85);
+}
+
+/* Contenido de la tarjeta */
+.card h3 {
+  margin: 16px 16px 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.card p {
+  margin: 0 16px 6px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.card p strong {
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+/* Metadatos (año / duración / calificación) si se usan como span */
+.card span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Acciones / botones dentro de la tarjeta */
+.card-actions,
+.card-buttons,
+.card .acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding: 14px 16px 18px;
+}
+
+.card button,
+.card .btn {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+}
+
+.card .btn-editar,
+.card button.editar,
+.card button:first-of-type {
+  background-image: linear-gradient(120deg, #3b5bdb, #4c6ef5);
+  box-shadow: 0 8px 18px -10px rgba(76, 110, 245, 0.9);
+  color: #fff;
+}
+
+.card .btn-eliminar,
+.card button.eliminar,
+.card button:last-of-type {
+  background-image: linear-gradient(120deg, #c92a2a, #e03131);
+  box-shadow: 0 8px 18px -10px rgba(224, 49, 49, 0.9);
+  color: #fff;
+}
+
+.card button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.card button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Estado vacío ---------- */
+.card-container:empty::before {
+  content: "No hay películas en el catálogo todavía 🍿";
+  grid-column: 1 / -1;
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4366;
+}
+
+/* ---------- Selección ---------- */
+::selection {
+  background: var(--accent-2);
+  color: #fff;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  body {
+    padding: 24px 14px 60px;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .form button {
+    width: 100%;
+  }
+
+  .card-container {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+  }
+
+  .card h3 {
+    margin: 12px 12px 4px;
+    font-size: 0.95rem;
+  }
+
+  .card p {
+    margin: 0 12px 4px;
+    font-size: 0.8rem;
+  }
+
+  .card-actions,
+  .card-buttons,
+  .card .acciones {
+    padding: 10px 12px 14px;
+    gap: 8px;
+  }
+
+  .card button,
+  .card .btn {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
